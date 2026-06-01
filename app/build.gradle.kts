@@ -1,0 +1,130 @@
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.google.services)
+}
+
+val localProperties = Properties().apply {
+    val localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.exists()) {
+        load(localPropertiesFile.inputStream())
+    }
+}
+val debugDeepSeekApiKey = localProperties.getProperty("DEEPSEEK_API_KEY", "")
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+val debugDeepSeekBaseUrl = localProperties.getProperty("DEEPSEEK_BASE_URL", "https://api.deepseek.com/chat/completions")
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+val debugDeepSeekModel = localProperties.getProperty("DEEPSEEK_MODEL", "deepseek-v4-flash")
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+
+android {
+    namespace = "fpoly.hungmdph60943.smartgym_ai"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "fpoly.hungmdph60943.smartgym_ai"
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    }
+
+    buildTypes {
+        debug {
+            // Khóa chỉ dùng khi phát triển, đọc từ local.properties. Bản release không được nhúng khóa AI thô.
+            buildConfigField("String", "DEEPSEEK_API_KEY", "\"$debugDeepSeekApiKey\"")
+            buildConfigField("String", "DEEPSEEK_BASE_URL", "\"$debugDeepSeekBaseUrl\"")
+            buildConfigField("String", "DEEPSEEK_MODEL", "\"$debugDeepSeekModel\"")
+        }
+        release {
+            buildConfigField("String", "DEEPSEEK_API_KEY", "\"\"")
+            buildConfigField("String", "DEEPSEEK_BASE_URL", "\"https://api.deepseek.com/chat/completions\"")
+            buildConfigField("String", "DEEPSEEK_MODEL", "\"deepseek-v4-flash\"")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+dependencies {
+    implementation("com.google.guava:guava:31.1-android")
+    // AndroidX lõi
+    implementation(libs.core.ktx)
+    implementation(libs.appcompat)
+    implementation(libs.material)
+    implementation(libs.constraintlayout)
+    implementation(libs.recyclerview)
+    implementation(libs.cardview)
+    implementation(libs.swiperefreshlayout)
+
+    // Điều hướng
+    implementation(libs.navigation.fragment)
+    implementation(libs.navigation.ui)
+
+    // Vòng đời
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.livedata)
+    implementation(libs.lifecycle.runtime)
+
+    // Tiêm phụ thuộc bằng Hilt
+    implementation(libs.hilt.android)
+    annotationProcessor(libs.hilt.compiler)
+
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+
+    // Đăng nhập Google qua Credential Manager
+    implementation(libs.credentials)
+    implementation(libs.credentials.play.services)
+    implementation(libs.google.id)
+
+    // Tải ảnh
+    implementation(libs.glide)
+    annotationProcessor(libs.glide.compiler)
+
+    // Biểu đồ
+    implementation(libs.mpandroidchart)
+
+    // Camera và nhận diện tư thế
+    implementation(libs.camera.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    implementation(libs.mlkit.pose.detection)
+    implementation(libs.work.runtime)
+
+    // Kiểm thử
+    testImplementation(libs.junit)
+    testImplementation(libs.json)
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.core.testing)
+    testImplementation(libs.robolectric)
+    androidTestImplementation(libs.ext.junit)
+    androidTestImplementation(libs.espresso.core)
+}
+

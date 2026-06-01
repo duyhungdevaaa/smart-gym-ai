@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_login">
+
+    <!-- Luồng xác thực -->
+    <fragment
+        android:id="@+id/nav_login"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.auth.LoginFragment"
+        android:label="@string/login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/nav_register" />
+        <action
+            android:id="@+id/action_login_to_dashboard"
+            app:destination="@id/nav_dashboard"
+            app:popUpTo="@id/nav_login"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_onboarding"
+            app:destination="@id/nav_onboarding"
+            app:popUpTo="@id/nav_login"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_register"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.auth.RegisterFragment"
+        android:label="@string/register"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_register_to_dashboard"
+            app:destination="@id/nav_dashboard"
+            app:popUpTo="@id/nav_login"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_register_to_onboarding"
+            app:destination="@id/nav_onboarding"
+            app:popUpTo="@id/nav_login"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_onboarding"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.onboarding.OnboardingFragment"
+        android:label="@string/onboarding_title"
+        tools:layout="@layout/fragment_onboarding">
+        <action
+            android:id="@+id/action_onboarding_to_dashboard"
+            app:destination="@id/nav_dashboard"
+            app:popUpTo="@id/nav_onboarding"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Luồng chính, gồm các đích đến của thanh điều hướng dưới -->
+    <fragment
+        android:id="@+id/nav_dashboard"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.dashboard.DashboardFragment"
+        android:label="@string/home"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_workout_detail"
+            app:destination="@id/nav_workout_detail" />
+        <action
+            android:id="@+id/action_dashboard_to_ai_analysis"
+            app:destination="@id/nav_ai_analysis" />
+        <action
+            android:id="@+id/action_dashboard_to_pose_trainer"
+            app:destination="@id/nav_pose_trainer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_workout"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.workout.WorkoutListFragment"
+        android:label="@string/workout_plan"
+        tools:layout="@layout/fragment_workout_list">
+        <action
+            android:id="@+id/action_workout_to_workout_detail"
+            app:destination="@id/nav_workout_detail" />
+        <action
+            android:id="@+id/action_workout_to_ai_analysis"
+            app:destination="@id/nav_ai_analysis" />
+        <action
+            android:id="@+id/action_workout_to_pose_trainer"
+            app:destination="@id/nav_pose_trainer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_progress"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.progress.ProgressFragment"
+        android:label="@string/progress"
+        tools:layout="@layout/fragment_progress" />
+
+    <fragment
+        android:id="@+id/nav_community"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.community.CommunityFragment"
+        android:label="@string/community"
+        tools:layout="@layout/fragment_community" />
+
+    <fragment
+        android:id="@+id/nav_profile"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.profile.ProfileFragment"
+        android:label="@string/profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profile_to_edit_profile"
+            app:destination="@id/nav_edit_profile" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_edit_profile"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.profile.EditProfileFragment"
+        android:label="@string/profile_edit_title"
+        tools:layout="@layout/fragment_edit_profile" />
+
+    <!-- Màn hình chi tiết, hiển thị đè và không nằm trong thanh điều hướng dưới -->
+    <fragment
+        android:id="@+id/nav_workout_detail"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.workout.WorkoutDetailFragment"
+        android:label="@string/workout_detail"
+        tools:layout="@layout/fragment_workout_detail">
+        <argument
+            android:name="workoutId"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="workoutTitle"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="workoutDuration"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <argument
+            android:name="dayType"
+            app:argType="string"
+            android:defaultValue="TRAINING" />
+        <argument
+            android:name="isCustom"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <action
+            android:id="@+id/action_workout_detail_to_pose_trainer"
+            app:destination="@id/nav_pose_trainer" />
+        <action
+            android:id="@+id/action_workout_detail_to_exercise_library"
+            app:destination="@id/nav_exercise_library" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_ai_analysis"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.analysis.AIAnalysisFragment"
+        android:label="@string/ai_analysis"
+        tools:layout="@layout/fragment_ai_analysis">
+        <action
+            android:id="@+id/action_ai_analysis_to_pose_trainer"
+            app:destination="@id/nav_pose_trainer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_pose_trainer"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.pose.PoseTrainerFragment"
+        android:label="@string/pose_trainer_title"
+        tools:layout="@layout/fragment_pose_trainer">
+        <argument
+            android:name="exerciseType"
+            app:argType="string"
+            android:defaultValue="push_up" />
+        <argument
+            android:name="workoutId"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="exerciseId"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="exerciseName"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="targetReps"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <argument
+            android:name="targetSeconds"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <argument
+            android:name="lockExerciseSelection"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <argument
+            android:name="selectionRequired"
+            app:argType="boolean"
+            android:defaultValue="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_exercise_library"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.workout.ExerciseLibraryFragment"
+        android:label="@string/exercise_library_title"
+        tools:layout="@layout/fragment_exercise_library">
+        <argument
+            android:name="workoutId"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_nutrition"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.nutrition.NutritionFragment"
+        android:label="@string/nutrition_title"
+        tools:layout="@layout/fragment_nutrition" />
+
+    <fragment
+        android:id="@+id/nav_wellness"
+        android:name="fpoly.hungmdph60943.smartgym_ai.ui.wellness.WellnessFragment"
+        android:label="@string/wellness_title"
+        tools:layout="@layout/fragment_wellness" />
+
+    <!-- Action toàn cục -->
+    <action
+        android:id="@+id/action_global_to_login"
+        app:destination="@id/nav_login"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+</navigation>
+

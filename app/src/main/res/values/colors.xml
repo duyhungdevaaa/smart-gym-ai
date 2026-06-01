@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hệ màu tím tối lấy cảm hứng từ Modarb -->
+    <color name="primary">#FF6739FF</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="primary_container">#FF2F225C</color>
+    <color name="on_primary_container">#FFE9DDFF</color>
+
+    <color name="secondary">#FF997AFF</color>
+    <color name="on_secondary">#FFFFFFFF</color>
+    <color name="secondary_container">#FF3A2A73</color>
+    <color name="on_secondary_container">#FFE9DDFF</color>
+
+    <color name="tertiary">#FF34C759</color>
+    <color name="on_tertiary">#FF06220D</color>
+
+    <color name="error">#FFFF6B6B</color>
+    <color name="warning">#FFFFD24A</color>
+    <color name="on_error">#FFFFFFFF</color>
+    <color name="error_container">#FF522222</color>
+    <color name="on_error_container">#FFFFDADA</color>
+
+    <color name="background">#FF151515</color>
+    <color name="on_background">#FFFFFFFF</color>
+    <color name="surface">#FF1B1B1B</color>
+    <color name="on_surface">#FFFFFFFF</color>
+    <color name="surface_variant">#FF5A5A5A</color>
+    <color name="on_surface_variant">#FFC9C3D8</color>
+
+    <color name="surface_container">#FF232323</color>
+    <color name="surface_container_high">#FF2B2B2B</color>
+    <color name="surface_container_highest">#FF353238</color>
+
+    <color name="outline">#FF908A9D</color>
+    <color name="outline_variant">#FF4E4859</color>
+
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="nutrition_green">#FF34C759</color>
+    <color name="nutrition_yellow">#FFF3D026</color>
+</resources>
+

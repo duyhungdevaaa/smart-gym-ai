@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background"
+        android:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:title="@string/workout_detail"
+            app:titleTextColor="@color/on_background" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_lg">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/iv_workout_hero"
+                android:layout_width="match_parent"
+                android:layout_height="152dp"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.SmartGym.RoundedHero"
+                android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_workout_program" />
+
+            <TextView
+                android:id="@+id/tv_workout_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:text=""
+                android:textAppearance="@style/TextStyle.BodyBase" />
+
+            <FrameLayout
+                android:id="@+id/layout_progress"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="@dimen/spacing_xl">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progress_ring"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:max="100"
+                    android:progress="0"
+                    app:indicatorColor="@color/primary"
+                    app:indicatorSize="@dimen/progress_ring_size"
+                    app:trackColor="@color/surface_container"
+                    app:trackThickness="@dimen/progress_ring_stroke" />
+
+                <TextView
+                    android:id="@+id/tv_progress_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:text="@string/progress_percent_initial"
+                    android:textAppearance="@style/TextStyle.HeadlineMd"
+                    android:textColor="@color/primary" />
+            </FrameLayout>
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/loading_indicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/primary" />
+
+            <LinearLayout
+                android:id="@+id/layout_rest_day"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:background="@drawable/bg_workout_item_rounded"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_lg"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tv_rest_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/workout_detail_rest_title"
+                    android:textAppearance="@style/TextStyle.BodyBold" />
+
+                <TextView
+                    android:id="@+id/tv_rest_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="@string/workout_detail_rest_subtitle"
+                    android:textAppearance="@style/TextStyle.BodyBase" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layout_empty_exercises"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_xxl"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/spacing_md"
+                    android:text="@string/workout_detail_empty_exercises"
+                    android:textAppearance="@style/TextStyle.BodyBase"
+                    android:textColor="@color/outline"
+                    app:drawableTint="@color/outline"
+                    app:drawableTopCompat="@drawable/ic_dumbbell" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_exercise_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:text="@string/workout_detail_exercise_list"
+                android:textAppearance="@style/TextStyle.LabelCaps"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_exercises"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_edit_exercises"
+                style="@style/Widget.SmartGym.Button.Outline"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:text="@string/workout_detail_edit_exercises"
+                android:visibility="gone"
+                app:icon="@drawable/ic_edit_24"
+                app:iconGravity="textStart" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_start_workout"
+                style="@style/Widget.SmartGym.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:text="@string/pose_start_workout"
+                android:visibility="gone"
+                app:icon="@drawable/ic_play_circle"
+                app:iconGravity="textStart" />
+
+            <TextView
+                android:id="@+id/tv_pose_unavailable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:background="@drawable/bg_pose_panel"
+                android:gravity="center"
+                android:padding="@dimen/spacing_lg"
+                android:text="@string/pose_no_supported_exercise"
+                android:textAppearance="@style/TextStyle.BodyBase"
+                android:textColor="@color/on_surface"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
